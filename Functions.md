@@ -316,3 +316,70 @@ Here’s a typical flow for an IRC server using sockets:
     
 6. **Close the Connection**:  
     Use the `close()` function to release resources when a client disconnects or when shutting down the server.
+___
+## Synopsis
+
+Establishes a connection to a server. The function initiates a connection from a client socket to a server's socket. It is used in the context of connection-oriented protocols like **TCP**, as well as for establishing an association with a remote address for connectionless protocols like **UDP**
+
+- **What It Does**: Establishes a connection between a client and server.
+- **When to Use**: For client-side sockets to initiate communication with a remote server.
+- **Common Use**: Combined with `socket()`, `bind()` (optional for clients), and `send()`/`recv()` to implement client-side networking.
+
+`#include <sys/socket.h>`
+## Function and parameters
+
+```c
+int connect(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
+```
+
+- `sockfd` Socket file descriptor. This is the file descriptor of the socket, returned by the [[socket]] function. It represents the client socket that will attempt to connect;
+- `sockaddr` Socket address. A pointer to a `sockaddr` structure that specifies the server's address (IP and port) to connect to. For IPv4, this is typically cast from `sockaddr_in` and for IPv6 its usually `sockaddr_in6`;
+- `addrlen` Address length. The size of the address structure pointed to by `addr`, in bytes. For `sockaddr_in` this is usually `sizeof(struct sockaddr_in)`.
+
+## Return value
+
+- Upon success the function returns `0`;
+- Upon failure the function returns `-1` and sets `errno` accordingly.
+
+### **How It Works**
+
+1. When you call `connect()`, the operating system tries to establish a connection to the server specified by the address and port in the `sockaddr` structure.
+2. For **TCP**, it performs a handshake to establish the connection.
+3. For **UDP**, it doesn’t actually create a connection but associates the socket with the remote address for future operations.
+___
+## Synopsis
+
+This is a utility in socket programming that retrieves the local address information (IP and port) of a socket. This is particularly useful if you want to know which address or port socket is bound to, especially when using dynamic port (port 0).
+
+The primary purpose of `getsockname()` is to:
+
+1. Retrieve the local address (IP and port) that a socket is bound to;
+2. Provide this information after the socket has been created and potentially bound.
+
+If you bind a socket to port 0 (letting the system assign a dynamic port), `getsockname()` allows you to find out which port was assigned.
+
+`#include <sys/socket.h>`
+## Function and parameters
+
+```c
+int getsockname(int sockfd, struct sockaddr *addr, socklen_t *addrlen);
+```
+
+- `sockfd` The file descriptor of the socket whose address information you want to retrieve;
+- `addr` A pointer to a `sockaddr` structure where the local address information will be stored. This is typically cast from a more specific type like `sockaddr_in` (for IPv4) or `sockaddr_in6` (for IPv6);
+- `addrlen` A pointer to a variable that specifies the size of the `addr` structure. On input, this specifies the size of the buffer pointed to by `addr`. On output, it will be set to the actual size of the returned address structure.
+
+## Return value
+
+- Upon success it returns `0`;
+- Upon failure it returns `-1` and sets `errno` accordingly.
+
+## Common use case
+
+The most common use case is after binding a socket with a wildcard address or port, such as:
+
+- binding to `INADDR_ANY` (all available network interfaces);
+- binding to port 0 to let the OS assign a random available port.
+
+You can use `getsockname()` to retrieve the actual IP and port that the socket is using.
+
