@@ -18,44 +18,16 @@
 | **[htonl](https://github.com/ArminKuburas/ft_irc/wiki/Functions#htonl)**        | **C**         | `(uint32_t hostlong)`                                   | Converts 32-bit value from host to network byte order. | Used to send integers (like IPs) over a network.     |
 | **`inet_addr`**    | **C**         | `(const char *cp)`                                      | Converts an IP address (string) to a 32-bit binary.    | Converts human-readable IP to binary.                |
 | **`inet_ntoa`**    | **C**         | `(struct in_addr in)`                                   | Converts a 32-bit binary IP to dotted decimal format.  | Opposite of `inet_addr`.                             |
-| **`listen`**       | **System**    | `(int sockfd, int backlog)`                             | Prepares a socket to accept incoming connections.      | Used on server side, calls `accept` next.            |
+| **[listen](https://github.com/ArminKuburas/ft_irc/wiki/Functions#listen)**       | **System**    | `(int sockfd, int backlog)`                             | Prepares a socket to accept incoming connections.      | Used on server side, calls `accept` next.            |
 | **`lseek`**        | **System**    | `(int fd, off_t offset, int whence)`                    | Moves the file cursor to a specific position.          | Used with `SEEK_SET`, `SEEK_CUR`, `SEEK_END`.         |
 | **[ntohl](https://github.com/ArminKuburas/ft_irc/wiki/Functions#ntohl)**        | **C**         | `(uint32_t netlong)`                                    | Converts 32-bit value from network to host byte order. | Used to receive 32-bit integers from the network.    |
-| **`ntohs`**        | **C**         | `(uint16_t netshort)`                                   | Converts 16-bit value from network to host byte order. | Used to receive port numbers from the network.       |
+| **[ntohs](https://github.com/ArminKuburas/ft_irc/wiki/Functions#ntohs)**        | **C**         | `(uint16_t netshort)`                                   | Converts 16-bit value from network to host byte order. | Used to receive port numbers from the network.       |
 | **`poll`**         | **System**    | `(struct pollfd *fds, nfds_t nfds, int timeout)`        | Monitors multiple file descriptors for events.         | Waits for data on multiple fds (like `select`).      |
 | **`recv`**         | **System**    | `(int sockfd, void *buf, size_t len, int flags)`        | Receives data from a connected socket.                 | Used to read data from a TCP/UDP connection.         |
 | **`send`**         | **System**    | `(int sockfd, const void *buf, size_t len, int flags)`  | Sends data to a connected socket.                      | Used to send data in TCP/UDP connections.            |
 | **`setsockopt`**   | **System**    | `(int sockfd, int level, int optname, const void *optval, socklen_t optlen)` | Sets options for a socket. | Examples: `SO_REUSEADDR`, `SO_RCVTIMEO`.           |
 | **`signal`**       | **C**         | `(int signum, sighandler_t handler)`                   | Sets a signal handler for system signals.              | Used to catch `SIGINT` (Ctrl+C) for clean shutdown.  |
 | **[socket](https://github.com/ArminKuburas/ft_irc/wiki/Functions#socket)**       | **System**    | `(int domain, int type, int protocol)`                 | Creates a socket for network communication.            | Used for **AF_INET**, **SOCK_STREAM**, **SOCK_DGRAM**.|
-| **[listen](https://github.com/ArminKuburas/ft_irc/wiki/Functions#listen)**       | **System**    | `(int sockfd, int backlog)` | Listen for connections from a socket | Can define the maximum number of connections with the `backlog` parameter.|
-
-
-- socket
-- close
-- setsockopt
-- getsockname
-- getprotobyname
-- gethostbyname
-- getaddrinfo
-- freeaddrinfo
-- bind
-- connect
-- listen
-- [accept](https://github.com/ArminKuburas/ft_irc/wiki/Functions#accept)
-- htons
-- htonl
-- ntohs
-- ntohl
-- inet_addr
-- inet_ntoa
-- send
-- recv
-- signal
-- lseek
-- fstat
-- fcntl
-- poll
 
 ___
 
@@ -107,6 +79,7 @@ The `accept()` function is used by a server application to accept an incoming co
 4. **Client Address Retrieval**:
     - If `addr` is not `NULL`, the function fills the structure with the client’s address (IP and port) and updates `addrlen` with its size.
 
+____
 # bind
 
 ## Synopsis
@@ -123,6 +96,7 @@ bind a name to a socket.
 - `addr (pointer to struct sockaddr)` 
 - `addr` length of address structure;
 
+____
 # fcntl
 
 ## Synopsis
@@ -160,6 +134,7 @@ Here’s a step-by-step explanation of non-blocking mode:
 - In **blocking mode** (default), calls like `accept()` or `recv()` will pause the program until data is available or a connection is established.
 - In **non-blocking mode**, these calls return immediately if they cannot proceed, typically setting `errno` to `EAGAIN` or `EWOULDBLOCK`.
 
+____
 # htonl
 
 ## Synopsis
@@ -180,7 +155,7 @@ The function contains only one parameter:
 ## Return value
 
 The function returns a 32-bit unsigned integer converted network byte order (big-endian)
-
+____
 # htons
 
 ## Synposis
@@ -210,6 +185,7 @@ The function returns a 32-bit unsigned integer converted network byte order (big
 - `ntohs` converts a 16-bit number from network byte order to host byte order;
 - `ntohl` converts a 32-bit number from network byte order to host byte order.
 
+____
 # listen
 
 ## Synposis
@@ -262,6 +238,7 @@ listen for connections on a socket. Without the listen function, a `socket` cann
     
     - Once the socket is in the listening state, the server can call `accept()` to handle connection requests one by one.
 
+_____
 # ntohl
 
 ## Synopsis
@@ -274,7 +251,7 @@ The function converts a 32-bit integer (commonly an IPv4 address) from network b
 - `uint32_t ntohl(uint32_t netlong);`
 - `uint32_t netlong` a 32-bit integer in network byte order;
 - The function returns a 32-bit integer converted to host byte order.
-
+_____
 # ntohs
 
 ## Synopsis
@@ -292,7 +269,7 @@ Network to host short (16-bit)
 ## Usage
 
 When you receive a port number from the network, it will be in network byte order. Use `ntohs()` to convert it back to host byte order for proper interpretation.
-
+_____
 # socket
 
 # Synopsis
