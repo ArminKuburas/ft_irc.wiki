@@ -389,4 +389,57 @@ The most common use case is after binding a socket with a wildcard address or po
 - binding to port 0 to let the OS assign a random available port.
 
 You can use `getsockname()` to retrieve the actual IP and port that the socket is using.
+___
+# poll
 
+## Synopsis
+
+Monitors multiple file descriptors (like sockets) to see if they are ready for I/O operations. It is flexible and able to handle large numbers of file descriptors efficiently.
+
+- **What It Does**: Monitors multiple file descriptors for events like readiness to read or write.
+- **When to Use**: For multiplexing I/O in servers and other networked applications.
+- **Why It’s Useful**: Flexible, efficient, and portable across UNIX-like systems.
+
+`#include <poll.h>`
+## Function and parameters
+
+```c
+int poll(struct pollfd *fds, nfds_t nfds, int timeout);
+```
+
+- `fds` Array of `struct pollfd`. A pointer to an array of `pollfd` structures that specify the file descriptors to monitor and the events of interest;
+- `nfds` Number of file descriptors in the `fds` array;
+- `timeout` Timeout in milliseconds. Specifies how long `poll()` should wait for an event:
+	1. `timeout > 0` wait up to the specified number of milliseconds;
+	2. `timeout == 0` return immediately, performing a non-blocking check;
+	3. `timeout < 0` wait indefinitely until an event occurs.
+## Return value
+
+- `> 0` the number of file descriptors that have events;
+- `0` timeout expired with no events;
+- `-1` an error occurred and `errno` is set accordingly.
+## pollfd
+
+```c
+struct pollfd
+{
+	int fd;           // file descriptor to monitor
+	short events;     // events to monitor (input)
+	short revents;    // events that occurred (output)
+};
+```
+
+- `fd` the file descriptor to monitor. Set this to the socket or file descriptor you are interested in;
+- `events` input flags specifying what you are monitoring. Common values include:
+	1. `POLLIN` ready for reading.
+	2. `POLLOUT` ready for writing.
+	3. `POLLERR` error condition.
+	4. `POLLHUP` hang-up occurred.
+	5. `POLLPRI` urgent data is available.
+- `revents` output flags that indicate what actually happened on the file descriptor.
+
+## How it works
+
+1. You populate an array of [[pool#pollfd]] structures with the file descriptors and events of interest;
+2. Call `poll()` with the array, the number of entries, and a timeout;
+3. Inspect the `revents` field of each `pollfd` structure to determine which events occurred.
