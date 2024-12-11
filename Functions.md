@@ -317,6 +317,9 @@ Here’s a typical flow for an IRC server using sockets:
 6. **Close the Connection**:  
     Use the `close()` function to release resources when a client disconnects or when shutting down the server.
 ___
+
+# connect
+
 ## Synopsis
 
 Establishes a connection to a server. The function initiates a connection from a client socket to a server's socket. It is used in the context of connection-oriented protocols like **TCP**, as well as for establishing an association with a remote address for connectionless protocols like **UDP**
@@ -347,6 +350,8 @@ int connect(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
 2. For **TCP**, it performs a handshake to establish the connection.
 3. For **UDP**, it doesn’t actually create a connection but associates the socket with the remote address for future operations.
 ___
+# getsockname
+
 ## Synopsis
 
 This is a utility in socket programming that retrieves the local address information (IP and port) of a socket. This is particularly useful if you want to know which address or port socket is bound to, especially when using dynamic port (port 0).
