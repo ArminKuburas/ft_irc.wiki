@@ -43,7 +43,7 @@ server_addr.sin_port = htons(6667); // arbitrary port number (byte order)
 server_addr.sin_addr.s_addr = INADDR_ANY; // bind to all network interfaces
 ```
 
-In this step we are mainly filling the struct variables with address and port. After this, we can provide [[bind]] with these.
+In this step we are mainly filling the struct variables with address and port. After this, we can provide [bind](https://github.com/ArminKuburas/ft_irc/wiki/Functions#bind) with these.
 
 ### step 3 - Cast for compatibility
 
