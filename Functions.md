@@ -30,7 +30,7 @@
 
 ___
 
-# ACCEPT
+# accept
 
 ## Synopsis
 
@@ -77,3 +77,171 @@ The `accept()` function is used by a server application to accept an incoming co
     - The listening socket (`sockfd`) remains open and can continue to accept additional connections.
 4. **Client Address Retrieval**:
     - If `addr` is not `NULL`, the function fills the structure with the client’s address (IP and port) and updates `addrlen` with its size.
+
+# bind
+
+## Synopsis
+
+bind a name to a socket.
+
+`#include <sys/socket.h>`
+
+## Function and paramaters 
+
+`int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);`
+
+- `sockfd` socket file descriptor obtained with the method [[socket]], binding the socket to the address and port;
+- `addr (pointer to struct sockaddr)` 
+- `addr` length of address structure;
+
+# fcntl
+
+## Synopsis
+
+The `fcntl()` function is versatile system call in Unix-like operating systems, used to manipulate the properties of file descriptors. It is often used for operations such as setting a socket to non-blocking mode, duplicating file descriptors, or managing locks on files.
+
+`#include <fcntl.h>`
+## Function and parameters
+
+`int fcntl(int fd, int cmd, ... /* arg */);`
+
+The `fcntl()` function performs various operations on a file descriptor. These operations are determined by the command `cmd` parameter, and some may require an additional argument.
+
+- `fd` The file descriptor to operate on. This can be any file descriptor, including those for files, pipes, or sockets;
+- `cmd` The operation to perform. Common commands include:
+	- `F_GETFL` get the file descriptors current flags (e.g., blocking or non-blocking mode);
+	- `F_SETFL` set the file descriptors flags;
+	- `F_GETFD` get the file descriptors flags (close-on-exec);
+	- `F_SETFD` set the file descriptor flags (close-on-exec);
+- `arg` An optional argument required for some commands, depending on the operation. For example, setting flags with `F_SETFL` requires passing the desired flags as an argument.
+## Return values
+
+- Upon success it return a non-negative value, typically `0`, or the requested information (e.g., flags for `F_GETFL`);
+- Upon failure it returns `-1` and sets `errno` to indicate the error.
+
+### **Setting a Socket to Non-Blocking Mode**
+
+To set a socket to non-blocking mode:
+
+1. Use `fcntl()` with `F_GETFL` to retrieve the current file descriptor flags.
+2. Use `fcntl()` with `F_SETFL` to add the `O_NONBLOCK` flag to the retrieved flags.
+
+Here’s a step-by-step explanation of non-blocking mode:
+
+- In **blocking mode** (default), calls like `accept()` or `recv()` will pause the program until data is available or a connection is established.
+- In **non-blocking mode**, these calls return immediately if they cannot proceed, typically setting `errno` to `EAGAIN` or `EWOULDBLOCK`.
+
+# htonl
+
+## Synopsis
+
+Host to network long
+
+Converts a 32-bit integer (commonly an IPv4 address) from host byte order to network byte order (big-endian).
+
+In sum: from **LITTLE-ENDIAN** to **BIG-ENDIAN**
+
+`#include <arpa/inet.h>`
+
+## Function and parameters
+
+The function contains only one parameter:
+
+- `uint32_t hostlong` 32-bit unsigned integer in host byte order, such as an IPv4 address.
+## Return value
+
+The function returns a 32-bit unsigned integer converted network byte order (big-endian)
+
+# htons
+
+## Synposis
+
+`htons()` stands for **Host to Network Short**. Its primary purpose is to convert a 16-bit number (typically a port number) from the host's byte order (endiannesss) to **network byte order**, which is big-endian.
+#### **Byte Order**
+- Host byte order: different systerms represent multi-byte numbers differently:
+	- little-endian: least significant byte is stored first (e.g., x86 systems);
+	- big-endian: most significant byte is stored first (e.g., some older systems);
+- Network byte order: to ensure consistency in communication, all networking protocols use big-endian format. This is also known as **network byte order**.
+
+`htons()` ensures that numbers are correctly converted to big-endian format before being transmitted over the network.
+
+`#include <arpa/inet.h>`
+## Function and parameters
+
+`uint16_t htons(uint16_t hostshort);`
+
+- `hostshort` a 16-bit unsigned integer (typically a `port` number) in host byte order. The value to be converted.
+
+## Return value
+
+- It returns the converted value in 16-bit big-endian (network byte order).
+
+### Related functions
+
+- `ntohs` converts a 16-bit number from network byte order to host byte order;
+- `ntohl` converts a 32-bit number from network byte order to host byte order.
+
+# listen
+
+## Synposis
+
+The `listen` function transitions a socket from its initial state (created by `socket`) into a state where it can accept incoming connection requests. It effectively marks the socket as a listening socket for server applications.
+
+listen for connections on a socket. Without the listen function, a `socket` cannot accept connections using the `accept` function.
+
+`#include <sys/socket.h`
+## Function and parameters
+
+`int listen(int sockfd, int backlog);`
+
+- `sockfd` The file descriptor of the socket to be marked as a listening socket. This socket must already be bound to an address an port using the `bind` function.
+- `backlog` The maximum number of pending connection requests the kernel should queue for the socket. If more connection requests arrive than the backlog allows, additional requests are either ignored or refused, depending on the system configuration. The actual limit might be capped by the system's maximum queue size (e.g., `proc/sys/net/core/somaxconn` on linux).
+## Return values
+
+- 0 upon success;
+- -1 upon failure and `errno` is set to indicate the error.
+
+### **Common Errors (`errno`)**
+
+1. **`EADDRINUSE`**:
+    
+    - The address is already in use, and the socket cannot be reused.
+    - Use `setsockopt()` with `SO_REUSEADDR` to allow address reuse.
+2. **`EBADF`**:
+    
+    - The file descriptor `sockfd` is invalid or not an open socket.
+3. **`ENOTSOCK`**:
+    
+    - `sockfd` does not refer to a socket.
+4. **`EOPNOTSUPP`**:
+    
+    - The socket type does not support listening (e.g., `SOCK_DGRAM`).
+5. **`EINVAL`**:
+    
+    - The socket is not properly bound or is already in a listening state.
+
+### **How `listen()` Works**
+
+1. **Setup Phase**:
+    
+    - After creating a socket with `socket` and binding it to an address with `bind`, the server calls `listen` to prepare the socket for incoming connections.
+2. **Backlog Queue**:
+    
+    - The kernel maintains a queue of incoming connection requests.
+    - The `backlog` parameter defines the maximum number of pending connections that can wait in this queue before being processed by `accept`.
+3. **Accepting Connections**:
+    
+    - Once the socket is in the listening state, the server can call `accept()` to handle connection requests one by one.
+
+# ntohl
+
+## Synopsis
+
+The function converts a 32-bit integer (commonly an IPv4 address) from network byte order (big-endian) to host byte order.
+
+`#include <arpa/inet.h>`
+## Function, parameters, and return values
+
+- `uint32_t ntohl(uint32_t netlong);`
+- `uint32_t netlong` a 32-bit integer in network byte order;
+- The function returns a 32-bit integer converted to host byte order.
