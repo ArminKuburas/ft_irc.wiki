@@ -90,7 +90,7 @@ server_addr6.sin6_port = htons(6667); // arbitrary port
 server_addr6.sin6_addr = in6addr_any; // bind to all network interfaces
 ```
 
-In this step we are mainly filling the struct variables with address and port. After this, we can provide [[bind]] with these.
+In this step we are mainly filling the struct variables with address and port. After this, we can provide [bind](https://github.com/ArminKuburas/ft_irc/wiki/Functions#bind) with these.
 
 ### step 3
 
