@@ -1,5 +1,3 @@
-# Project functions
-
 # External functions
 
 | **Function**       | **Type**      | **Arguments**                                           | **Description**                                         | **Observations**                                      |
