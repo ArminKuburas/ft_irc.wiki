@@ -7,7 +7,7 @@
 | **[accept](https://github.com/ArminKuburas/ft_irc/wiki/Functions#accept)**       | **System**    | `(int sockfd, struct sockaddr *addr, socklen_t *addrlen)` | Accepts an incoming client connection.                 | Blocking call until a client connects.               |
 | **[bind](https://github.com/ArminKuburas/ft_irc/wiki/Functions#bind)**         | **System**    | `(int sockfd, const struct sockaddr *addr, socklen_t addrlen)` | Assigns an IP address and port to a socket.            | Used on server side to claim a port.                 |
 | **`close`**        | **System**    | `(int fd)`                                              | Closes a file descriptor (socket, file, etc.).         | Releases resources, works with files or sockets.     |
-| **`connect`**      | **System**    | `(int sockfd, const struct sockaddr *addr, socklen_t addrlen)` | Connects a client socket to a server socket.           | Used on the client side to establish a connection.   |
+| **[connect](https://github.com/ArminKuburas/ft_irc/wiki/Functions#connect)**      | **System**    | `(int sockfd, const struct sockaddr *addr, socklen_t addrlen)` | Connects a client socket to a server socket.           | Used on the client side to establish a connection.   |
 | **[fcntl](https://github.com/ArminKuburas/ft_irc/wiki/Functions#fcntl)**        | **System**    | `(int fd, int cmd, ...)`                                | Modifies file descriptor properties.                   | Used for file locking, non-blocking I/O, etc.        |
 | **`freeaddrinfo`** | **System**    | `(struct addrinfo *res)`                                | Frees memory allocated by `getaddrinfo`.               | Must be called to avoid memory leaks.                |
 | **`fstat`**        | **System**    | `(int fd, struct stat *buf)`                            | Gets file metadata (size, permissions, etc.).          | Used to inspect files or sockets.                    |
@@ -28,6 +28,8 @@
 | **`setsockopt`**   | **System**    | `(int sockfd, int level, int optname, const void *optval, socklen_t optlen)` | Sets options for a socket. | Examples: `SO_REUSEADDR`, `SO_RCVTIMEO`.           |
 | **`signal`**       | **C**         | `(int signum, sighandler_t handler)`                   | Sets a signal handler for system signals.              | Used to catch `SIGINT` (Ctrl+C) for clean shutdown.  |
 | **[socket](https://github.com/ArminKuburas/ft_irc/wiki/Functions#socket)**       | **System**    | `(int domain, int type, int protocol)`                 | Creates a socket for network communication.            | Used for **AF_INET**, **SOCK_STREAM**, **SOCK_DGRAM**.|
+| **[getsockname](https://github.com/ArminKuburas/ft_irc/wiki/Functions#getsockname)**       | **System**    | `(int sockfd, struct sockaddr *addr, socklen_t *addrlen)`                 | Retrieves the local address information (IP).            | Provide information after a socket has been created.|
+
 
 ___
 
