@@ -13,7 +13,7 @@
 - bind
 - connect
 - listen
-- accept
+- [accept](https://github.com/ArminKuburas/ft_irc/wiki/Functions#accept)
 - htons
 - htonl
 - ntohs
