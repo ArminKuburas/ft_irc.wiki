@@ -2,6 +2,34 @@
 
 # External functions
 
+| **Function**       | **Type**      | **Arguments**                                           | **Description**                                         | **Observations**                                      |
+|-------------------|---------------|-------------------------------------------------------|-------------------------------------------------------|-----------------------------------------------------|
+| **`accept`**       | **System**    | `(int sockfd, struct sockaddr *addr, socklen_t *addrlen)` | Accepts an incoming client connection.                 | Blocking call until a client connects.               |
+| **`bind`**         | **System**    | `(int sockfd, const struct sockaddr *addr, socklen_t addrlen)` | Assigns an IP address and port to a socket.            | Used on server side to claim a port.                 |
+| **`close`**        | **System**    | `(int fd)`                                              | Closes a file descriptor (socket, file, etc.).         | Releases resources, works with files or sockets.     |
+| **`connect`**      | **System**    | `(int sockfd, const struct sockaddr *addr, socklen_t addrlen)` | Connects a client socket to a server socket.           | Used on the client side to establish a connection.   |
+| **`fcntl`**        | **System**    | `(int fd, int cmd, ...)`                                | Modifies file descriptor properties.                   | Used for file locking, non-blocking I/O, etc.        |
+| **`freeaddrinfo`** | **System**    | `(struct addrinfo *res)`                                | Frees memory allocated by `getaddrinfo`.               | Must be called to avoid memory leaks.                |
+| **`fstat`**        | **System**    | `(int fd, struct stat *buf)`                            | Gets file metadata (size, permissions, etc.).          | Used to inspect files or sockets.                    |
+| **`getaddrinfo`**  | **System**    | `(const char *node, const char *service, const struct addrinfo *hints, struct addrinfo **res)` | Resolves a domain name to an IP.                      | Supports both IPv4 and IPv6.                         |
+| **`gethostbyname`**| **System**    | `(const char *name)`                                    | Resolves a domain name to an IP.                       | Deprecated, use `getaddrinfo` instead.               |
+| **`getprotobyname`**| **System**   | `(const char *name)`                                    | Gets protocol number for "tcp", "udp", etc.            | Rarely used directly, as protocols are predefined.   |
+| **`htons`**        | **C**         | `(uint16_t hostshort)`                                  | Converts 16-bit value from host to network byte order. | Used to send port numbers over a network.            |
+| **`htonl`**        | **C**         | `(uint32_t hostlong)`                                   | Converts 32-bit value from host to network byte order. | Used to send integers (like IPs) over a network.     |
+| **`inet_addr`**    | **C**         | `(const char *cp)`                                      | Converts an IP address (string) to a 32-bit binary.    | Converts human-readable IP to binary.                |
+| **`inet_ntoa`**    | **C**         | `(struct in_addr in)`                                   | Converts a 32-bit binary IP to dotted decimal format.  | Opposite of `inet_addr`.                             |
+| **`listen`**       | **System**    | `(int sockfd, int backlog)`                             | Prepares a socket to accept incoming connections.      | Used on server side, calls `accept` next.            |
+| **`lseek`**        | **System**    | `(int fd, off_t offset, int whence)`                    | Moves the file cursor to a specific position.          | Used with `SEEK_SET`, `SEEK_CUR`, `SEEK_END`.         |
+| **`ntohl`**        | **C**         | `(uint32_t netlong)`                                    | Converts 32-bit value from network to host byte order. | Used to receive 32-bit integers from the network.    |
+| **`ntohs`**        | **C**         | `(uint16_t netshort)`                                   | Converts 16-bit value from network to host byte order. | Used to receive port numbers from the network.       |
+| **`poll`**         | **System**    | `(struct pollfd *fds, nfds_t nfds, int timeout)`        | Monitors multiple file descriptors for events.         | Waits for data on multiple fds (like `select`).      |
+| **`recv`**         | **System**    | `(int sockfd, void *buf, size_t len, int flags)`        | Receives data from a connected socket.                 | Used to read data from a TCP/UDP connection.         |
+| **`send`**         | **System**    | `(int sockfd, const void *buf, size_t len, int flags)`  | Sends data to a connected socket.                      | Used to send data in TCP/UDP connections.            |
+| **`setsockopt`**   | **System**    | `(int sockfd, int level, int optname, const void *optval, socklen_t optlen)` | Sets options for a socket. | Examples: `SO_REUSEADDR`, `SO_RCVTIMEO`.           |
+| **`signal`**       | **C**         | `(int signum, sighandler_t handler)`                   | Sets a signal handler for system signals.              | Used to catch `SIGINT` (Ctrl+C) for clean shutdown.  |
+| **`socket`**       | **System**    | `(int domain, int type, int protocol)`                 | Creates a socket for network communication.            | Used for **AF_INET**, **SOCK_STREAM**, **SOCK_DGRAM**.|
+
+
 - socket
 - close
 - setsockopt
