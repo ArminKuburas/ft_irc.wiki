@@ -38,7 +38,7 @@ ___
 The `accept()` function is used by a server application to accept an incoming connection request from a client.
 - When a client tries to connect to a listening socket (set up with `listen()`), the connection request is queued.
 - `accept()` extracts the first connection request from the queue and creates a new socket specifically for communicating with that client.
-#### Library
+
 `#include <sys/socket.h`
 
 ## Function parameters and return values
