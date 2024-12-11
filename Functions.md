@@ -190,7 +190,7 @@ ____
 ____
 # listen
 
-## Synposis
+## Synopsis
 
 The `listen` function transitions a socket from its initial state (created by `socket`) into a state where it can accept incoming connection requests. It effectively marks the socket as a listening socket for server applications.
 
@@ -274,7 +274,7 @@ When you receive a port number from the network, it will be in network byte orde
 _____
 # socket
 
-# Synopsis
+## Synopsis
 
 Creates an endpoint for communication by opening  a fd that refers to the endpoint.
 
