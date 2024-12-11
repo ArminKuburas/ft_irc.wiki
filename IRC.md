@@ -17,7 +17,8 @@ Use `/HELP` to get the list of all the available commands.
 /networks                       // list available networks
 /connect liberachat             // connect to desired network (i.e. liberchat)
 /join FireFly                   // connect to a channel
-/disconnect                     // exit network
+/part                           // exit channel
+/disconnect                     // exit network 
 /exit                           // exit irssi
 ```
 
