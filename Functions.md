@@ -68,12 +68,12 @@ The `accept()` function is used by a server application to accept an incoming co
 5. **`EMFILE` or `ENFILE`**:
     - The process or system has reached the maximum number of open file descriptors.
 
-### **How It Works**
+### How It Works
 
 1. **Listening Socket**:
-    - A socket must be created, bound to an address/port using [[bind]], and marked as listening with [[listen]].
+    - A socket must be created, bound to an address/port using `bind`, and marked as listening with `listen`.
 2. **Queue Management**: 
-    - Incoming connection requests are queued by the kernel (up to the limit specified in [[listen]].
+    - Incoming connection requests are queued by the kernel (up to the limit specified in `listen`.
     - `accept()` retrieves the first pending connection request from this queue.
 3. **New Socket Creation**:
     - A new socket is created for the specific client connection.
@@ -94,7 +94,7 @@ bind a name to a socket.
 
 `int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);`
 
-- `sockfd` socket file descriptor obtained with the method [[socket]], binding the socket to the address and port;
+- `sockfd` socket file descriptor obtained with the method `socket`, binding the socket to the address and port;
 - `addr (pointer to struct sockaddr)` 
 - `addr` length of address structure;
 
