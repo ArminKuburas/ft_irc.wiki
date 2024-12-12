@@ -50,7 +50,7 @@ In this step we are mainly filling the struct variables with address and port. A
 ```cpp
 bind(sockfd, (struct sockaddr *)&server_addr, sizeof(server_addr));
 ```
-
+___
 ## Definition for IPv6 addresses
 
 ### sockaddr_in6
