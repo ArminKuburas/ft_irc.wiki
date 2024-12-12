@@ -74,14 +74,14 @@ struct sockaddr_in6 {
 - `sin6_flowinfo` specifies IPv6 traffic class and flow label. It's used for the Quality of Service (QoS) or advanced networking features;
 - `sin6_addr` A struct `in6_addr` that contains the IPv6 address which is usually 128 bits. Refer to [[sockaddr#`sin6_addr` struct definition]] for the definition of the struct;
 - `sin6_scope_id` specifies the scope of the address. For link-local addresses (starting with `FE80::`) this field is used to specify the network interface index.
-### step 1
+### step 1 - Creating the socket
 
 ```cpp
 int sockfd = socket(AF_INET6, SOCK_STREAM, 0);
 ```
 
 We create a file descriptor `sockfd` to create a socket from the `socket()` function.
-### step 2
+### step 2 - Preparing an address with `sockaddr_in`
 
 ```cpp
 struct sockaddr_in6 server_addr6;
@@ -92,7 +92,7 @@ server_addr6.sin6_addr = in6addr_any; // bind to all network interfaces
 
 In this step we are mainly filling the struct variables with address and port. After this, we can provide [bind](https://github.com/ArminKuburas/ft_irc/wiki/Functions#bind) with these.
 
-### step 3
+### step 3 - Cast for compatibility
 
 ```cpp
 bind(sockfd, (struct sockaddr *)&server_addr6, sizeof(server_addr6));
