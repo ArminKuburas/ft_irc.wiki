@@ -51,6 +51,15 @@ To allow a reasonable amount of order to be kept within the IRC network, a speci
 
 A more controversial power of operators is the ability  to  remove  a user  from  the connected network by 'force', i.e. operators are able to close the connection between any client and server.   The justification for  this  is delicate since its abuse is both destructive and annoying.  For further details on this type of action, see [section 4.6.1](https://datatracker.ietf.org/doc/html/rfc1459#section-4.6.1) `KILL`.
 
+### 2.1. Client nicknames
+
+Nicknames are **non-empty strings** with the following restrictions:
+
+- They MUST NOT contain any of the following characters: space `(' ', 0x20)`, comma `(',', 0x2C)`, asterisk `('*', 0x2A)`, question mark `('?', 0x3F)`, exclamation mark `('!', 0x21)`, at sign `('@', 0x40)`.
+- They MUST NOT start with any of the following characters: dollar `('$', 0x24)`, colon `(':', 0x3A)`.
+- They MUST NOT start with a character listed as a [channel type](https://modern.ircdocs.horse/#channel-types), [channel membership prefix](https://modern.ircdocs.horse/#channel-membership-prefixes), or prefix listed in the IRCv3 [`multi-prefix` Extension](https://ircv3.net/specs/extensions/multi-prefix).
+- They SHOULD NOT contain any dot character `('.', 0x2E)`.
+
 ## Channel
 
 A channel is a named group of one or more clients which will all receive messages addressed to that channel.  The channel is created implicitly when the first client joins it, and the channel ceases to exist when the last client leaves it.  While channel exists, any client can reference the channel using the name of the channel.
