@@ -1,1 +1,0 @@
-https://modern.ircdocs.horse/#architectural
