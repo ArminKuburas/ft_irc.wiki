@@ -43,7 +43,9 @@ The `accept()` function is used by a server application to accept an incoming co
 
 ## Function parameters and return values
 
-`int accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen);`
+```c
+int accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen);
+```
 
 - `sockfd` The file descriptor of the listening socket (created with `socket()` and set to listening mode with `listening()`);
 - `addr` A pointer to a `sockaddr` structure where the address of the connecting client will be stored (e.g., `sockaddr_in` for IPv4 or `sockaddr_in6` for IPv6). Pass `NULL` if you don't need the client's address;
@@ -90,7 +92,9 @@ bind a name to a socket.
 
 ## Function and paramaters 
 
-`int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);`
+```c
+int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
+```
 
 - `sockfd` socket file descriptor obtained with the method `socket`, binding the socket to the address and port;
 - `addr (pointer to struct sockaddr)` 
@@ -106,7 +110,9 @@ The `fcntl()` function is versatile system call in Unix-like operating systems, 
 `#include <fcntl.h>`
 ## Function and parameters
 
-`int fcntl(int fd, int cmd, ... /* arg */);`
+```c
+int fcntl(int fd, int cmd, ... /* arg */);
+```
 
 The `fcntl()` function performs various operations on a file descriptor. These operations are determined by the command `cmd` parameter, and some may require an additional argument.
 
@@ -172,7 +178,9 @@ ____
 `#include <arpa/inet.h>`
 ## Function and parameters
 
-`uint16_t htons(uint16_t hostshort);`
+```c
+uint16_t htons(uint16_t hostshort);
+```
 
 - `hostshort` a 16-bit unsigned integer (typically a `port` number) in host byte order. The value to be converted.
 
@@ -197,7 +205,9 @@ listen for connections on a socket. Without the listen function, a `socket` cann
 `#include <sys/socket.h`
 ## Function and parameters
 
-`int listen(int sockfd, int backlog);`
+```c
+int listen(int sockfd, int backlog);
+```
 
 - `sockfd` The file descriptor of the socket to be marked as a listening socket. This socket must already be bound to an address an port using the `bind` function.
 - `backlog` The maximum number of pending connection requests the kernel should queue for the socket. If more connection requests arrive than the backlog allows, additional requests are either ignored or refused, depending on the system configuration. The actual limit might be capped by the system's maximum queue size (e.g., `proc/sys/net/core/somaxconn` on linux).
@@ -248,7 +258,10 @@ The function converts a 32-bit integer (commonly an IPv4 address) from network b
 `#include <arpa/inet.h>`
 ## Function, parameters, and return values
 
-- `uint32_t ntohl(uint32_t netlong);`
+```c
+uint32_t ntohl(uint32_t netlong);
+```
+
 - `uint32_t netlong` a 32-bit integer in network byte order;
 - The function returns a 32-bit integer converted to host byte order.
 _____
@@ -262,7 +275,10 @@ Network to host short (16-bit)
 
 ## Function, parameter, and return values
 
-- `uint16_t ntohs(uint16_t netshort);`
+```c
+uint16_t ntohs(uint16_t netshort);
+```
+
 - `uint16_t netshort` a 16-bit unsigned integer in network byte order;
 - The function returns a 16-bit unsigned integer converted to host byte order.
 
@@ -280,7 +296,9 @@ Creates an endpoint for communication by opening  a fd that refers to the endpoi
 
 ## Function and parameters
 
-`int socket( int domain, int type, int protocol);`
+```c
+int socket( int domain, int type, int protocol);
+```
 
 - `domain` specifies communication domain (ipv4 `AF_INET` or `AF_INET6` ipv6 for us);
 - `type` socket type. Specifies the communication semantics. Some of the common values:
