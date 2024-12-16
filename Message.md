@@ -27,3 +27,5 @@ The specific parts of an IRC message are:
 - **parameters**: If it exists, data relevant to this specific command.
 
 Most IRC servers limit messages to 512 bytes in length, including the trailing `CR-LF` characters.
+
+[source](https://modern.ircdocs.horse/#architectural)
