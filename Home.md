@@ -1,6 +1,6 @@
 Welcome to the ft_irc wiki!
 
-## INDEX
+## Index
 * External functions description
 
 ## Introduction
