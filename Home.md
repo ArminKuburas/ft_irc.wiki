@@ -6,7 +6,6 @@ Welcome to the ft_irc wiki!
 ## Introduction
 
 The following are extracts from [RFC1459](https://datatracker.ietf.org/doc/html/rfc1459)
-## Introduction
 
 The IRC (Internet Relay Chat) protocol has been designed over a number of years for use with text based conferencing. This document describes the current IRC protocol.
 
