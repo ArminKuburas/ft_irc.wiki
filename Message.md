@@ -1,8 +1,8 @@
 # Client-to-server protocol
 
-After the client gets connected to the server via [[accept]], they send a stream of bytes to each other. This stream contains messages separated by **Carriage Return** (CR, `\r`, or `0x0D`) and a new line (`\n`, or `0x0A`). These messages may be sent at any time from either side, and may generate zero or more reply messages.
+After the client gets connected to the server via [accept](https://github.com/ArminKuburas/ft_irc/wiki/Functions#accept), they send a stream of bytes to each other. This stream contains messages separated by **Carriage Return** (CR, `\r`, or `0x0D`) and a new line (`\n`, or `0x0A`). These messages may be sent at any time from either side, and may generate zero or more reply messages.
 
-Software should use the [[UTF]] (UTF-8) character encoding. 
+Software should use UTF-8 character encoding. 
 
 ## Message format
 
