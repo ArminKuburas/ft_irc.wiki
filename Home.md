@@ -14,7 +14,7 @@ The IRC protocol has been developed on systems using the TCP/IP network protocol
 
 IRC itself is a teleconferencing system, which (through the use of the client-server model) is well-suited to running on many machines in a distributed fashion.  A typical setup involves a single process (the server) forming a central point for clients (or other servers) to connect to, performing the required message delivery/multiplexing and other functions.
 
-## Servers
+## 1. Servers
 
 The server forms the backbone of IRC, providing a point to which clients may connect to to talk to each other, and a point for other servers to connect to, forming an IRC network.  The only network configuration allowed for IRC servers is that of a spanning tree (see Fig. 1) where each server acts as a central node for the rest of the net it sees.
 ```
@@ -42,14 +42,9 @@ The server forms the backbone of IRC, providing a point to which clients may con
                  [ Fig. 1. Format of IRC server network ]
 ```
 
-## Clients
+## 2. Clients
 
 A client is anything connecting to a server that is not another server.  Each client is distinguished from other clients by a unique nickname having a maximum length of nine (9) characters.  See the protocol grammar rules for what may and may not be used in a nickname.  In addition to the nickname, all servers must have the following information about all clients: the real name of the host that the client is running on, the username of the client on that host, and the server to which the client is connected.
-## Operators
-
-To allow a reasonable amount of order to be kept within the IRC network, a special class of clients (operators) is allowed to perform general maintenance functions on the network.  Although the powers granted to an operator can be considered as 'dangerous', they are nonetheless required.  Operators should be able to perform basic network tasks such as disconnecting and reconnecting servers as needed to prevent long-term use of bad network routing.  In recognition of this need, the protocol discussed herein provides for operators only to be able to perform such functions.  See sections 4.1.7 `SQUIT` and 4.3.5 `CONNECT`.
-
-A more controversial power of operators is the ability  to  remove  a user  from  the connected network by 'force', i.e. operators are able to close the connection between any client and server.   The justification for  this  is delicate since its abuse is both destructive and annoying.  For further details on this type of action, see [section 4.6.1](https://datatracker.ietf.org/doc/html/rfc1459#section-4.6.1) `KILL`.
 
 ### 2.1. Client nicknames
 
@@ -60,7 +55,13 @@ Nicknames are **non-empty strings** with the following restrictions:
 - They MUST NOT start with a character listed as a [channel type](https://modern.ircdocs.horse/#channel-types), [channel membership prefix](https://modern.ircdocs.horse/#channel-membership-prefixes), or prefix listed in the IRCv3 [`multi-prefix` Extension](https://ircv3.net/specs/extensions/multi-prefix).
 - They SHOULD NOT contain any dot character `('.', 0x2E)`.
 
-## Channel
+## 3. Operators
+
+To allow a reasonable amount of order to be kept within the IRC network, a special class of clients (operators) is allowed to perform general maintenance functions on the network.  Although the powers granted to an operator can be considered as 'dangerous', they are nonetheless required.  Operators should be able to perform basic network tasks such as disconnecting and reconnecting servers as needed to prevent long-term use of bad network routing.  In recognition of this need, the protocol discussed herein provides for operators only to be able to perform such functions.  See sections 4.1.7 `SQUIT` and 4.3.5 `CONNECT`.
+
+A more controversial power of operators is the ability  to  remove  a user  from  the connected network by 'force', i.e. operators are able to close the connection between any client and server.   The justification for  this  is delicate since its abuse is both destructive and annoying.  For further details on this type of action, see [section 4.6.1](https://datatracker.ietf.org/doc/html/rfc1459#section-4.6.1) `KILL`.
+
+## 4. Channel
 
 A channel is a named group of one or more clients which will all receive messages addressed to that channel.  The channel is created implicitly when the first client joins it, and the channel ceases to exist when the last client leaves it.  While channel exists, any client can reference the channel using the name of the channel.
    
@@ -72,7 +73,7 @@ To create a new channel or become part of an existing channel, a user is require
 
 If the IRC network becomes disjoint because of a split between two servers, the channel on each side is only composed of those clients which are connected to servers on the respective sides of the split, possibly ceasing to exist on one side of the split.  When the split is healed, the connecting servers announce to each other who they think is in each channel and the mode of that channel.  If the channel exists on both sides, the `JOIN` and `MODE` are interpreted in an inclusive manner so that both sides of the new connection will agree about which clients are in the channel and what modes the channel has.
 
-## Channel operators
+## 5. Channel operators
 
 The channel operator (also referred to as a `chop` or `chanop`) on a given channel is considered to 'own' that channel.  In recognition of this status, channel operators are endowed with certain powers which enable them to keep control and some sort of sanity in their channel. As an owner of a channel, a channel operator is not required to have reasons for their actions, although if their actions are generally antisocial or otherwise abusive, it might be reasonable to ask an IRC operator to intervene, or for the users just leave and go elsewhere and form their own channel.
 
