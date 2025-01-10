@@ -459,3 +459,11 @@ struct pollfd
 1. You populate an array of [[pool#pollfd]] structures with the file descriptors and events of interest;
 2. Call `poll()` with the array, the number of entries, and a timeout;
 3. Inspect the `revents` field of each `pollfd` structure to determine which events occurred.
+___
+# setsockopt
+
+## Synopsis
+
+Used to configure options in the socket. Requires previously open socket.
+
+(under work)
