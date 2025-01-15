@@ -1,4 +1,4 @@
-# Connection Registration:
+## Connection Registration:
 ```
 001 RPL_WELCOME          "Welcome to the IRC Network <nick>!<user>@<host>"
 002 RPL_YOURHOST         "Your host is <servername>, running version <ver>"
@@ -31,7 +31,8 @@
 259 RPL_ADMINEMAIL      ":<admin info>"
 ```
 
-# Channel Operations:
+## Channel Operations:
+
 ```
 321 RPL_LISTSTART       "Channel :Users  Name"
 322 RPL_LIST            "<channel> <# visible> :<topic>"
@@ -55,7 +56,7 @@
 368 RPL_ENDOFBANLIST    "<channel> :End of channel ban list"
 ```
 
-WHOIS/WHOWAS Replies:
+## WHOIS/WHOWAS Replies:
 ```
 311 RPL_WHOISUSER       "<nick> <user> <host> * :<real name>"
 312 RPL_WHOISSERVER     "<nick> <server> :<server info>"
@@ -69,7 +70,7 @@ WHOIS/WHOWAS Replies:
 369 RPL_ENDOFWHOWAS     "<nick> :End of WHOWAS"
 ```
 
-# Error Replies:
+## Error Replies:
 ```
 401 ERR_NOSUCHNICK        "<nickname> :No such nick/channel"
 402 ERR_NOSUCHSERVER      "<server name> :No such server"
