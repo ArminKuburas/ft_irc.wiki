@@ -1,8 +1,5 @@
 Welcome to the ft_irc wiki!
 
-## Index
-* External functions description
-
 ## Introduction
 
 The following are extracts from [RFC1459](https://datatracker.ietf.org/doc/html/rfc1459)
